@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131f">
+<title>大肥鱼贪吃蛇 隐私政策</title>
+<meta name="description" content="大肥鱼贪吃蛇 Android 版隐私政策：离线单机、不收集个人信息、无网络权限、无第三方 SDK。">
+<style>
+  :root {
+    --ink: #172033;
+    --muted: #5c6b80;
+    --line: #dfe6ee;
+    --bg: #f4f7fa;
+    --card: #ffffff;
+    --green: #0b8a4b;
+    --green-soft: #e8f7ee;
+    --cyan: #0b7f91;
+    --navy: #07131f;
+    --gold: #9a6b13;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { color: var(--green); }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 54px 20px 44px;
+    color: #f4fff8;
+    background:
+      radial-gradient(720px 320px at 78% 0%, rgba(56, 232, 255, .17), transparent 65%),
+      radial-gradient(620px 300px at 12% 100%, rgba(125, 255, 90, .13), transparent 65%),
+      var(--navy);
+    border-bottom: 3px solid var(--green);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(56, 232, 255, .06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 232, 255, .06) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(180deg, #000, transparent 92%);
+  }
+
+  .wrap {
+    position: relative;
+    width: min(100%, 920px);
+    margin: 0 auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #b8d4ca;
+  }
+
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    background: #7dff5a;
+    box-shadow: 0 0 12px rgba(125, 255, 90, .8);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.35;
+    letter-spacing: .03em;
+    font-weight: 800;
+  }
+
+  .hero p {
+    margin: 14px 0 0;
+    max-width: 720px;
+    color: #b9cdd6;
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 22px;
+    font-size: 13px;
+    color: #9fbdba;
+  }
+
+  .meta span::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin-right: 8px;
+    vertical-align: 2px;
+    background: #38e8ff;
+  }
+
+  main {
+    width: min(100%, 920px);
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .paper {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: clamp(22px, 4vw, 46px);
+    box-shadow: 0 22px 60px -42px rgba(15, 35, 55, .45);
+  }
+
+  .lead {
+    margin: 0 0 26px;
+    padding: 16px 18px;
+    border-left: 4px solid var(--green);
+    background: var(--green-soft);
+    color: #234334;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .promises {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 34px;
+  }
+
+  .promise {
+    padding: 14px 14px 13px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfdff;
+  }
+
+  .promise b {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--green);
+    font-size: 15px;
+  }
+
+  .promise span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  section {
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid var(--line);
+  }
+
+  section:first-of-type {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0 0 14px;
+  }
+
+  .num {
+    flex: 0 0 auto;
+    color: var(--green);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .08em;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.5;
+    font-weight: 800;
+    letter-spacing: .01em;
+  }
+
+  p { margin: 0 0 12px; }
+  p:last-child { margin-bottom: 0; }
+
+  ul {
+    margin: 8px 0 14px;
+    padding-left: 1.3em;
+  }
+
+  li { margin: 4px 0; }
+
+  strong { color: #0b3222; }
+
+  .table {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    margin: 10px 0 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 14px;
+  }
+
+  .table > div {
+    padding: 10px 13px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table > div:nth-last-child(-n + 2) { border-bottom: 0; }
+
+  .table .key {
+    background: #f7fafc;
+    color: #3d4d61;
+    font-weight: 700;
+  }
+
+  .contact {
+    margin-top: 12px;
+    padding: 18px 20px;
+    border: 1px solid #c9e7d4;
+    border-radius: 10px;
+    background: #f3fbf6;
+  }
+
+  .contact p { margin: 4px 0; }
+
+  .note {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  footer {
+    width: min(100%, 920px);
+    margin: 0 auto;
+    padding: 0 20px 42px;
+    color: #7d8a9b;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  footer .line {
+    height: 1px;
+    margin-bottom: 16px;
+    background: var(--line);
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 38px 16px 34px; }
+    main { padding: 18px 14px 40px; }
+    .paper { padding: 22px 18px; border-radius: 10px; }
+    .promises { grid-template-columns: 1fr; }
+    .table { grid-template-columns: 112px 1fr; font-size: 13px; }
+    .table > div { padding: 9px 10px; }
+    footer { padding: 0 14px 30px; }
+  }
+
+  @media print {
+    body { background: #fff; color: #000; font-size: 12pt; }
+    .hero { color: #000; background: #fff; border-bottom: 1px solid #000; padding: 0 0 16px; }
+    .hero::before, .brand-dot, .meta span::before { display: none; }
+    .hero p, .meta, .brand { color: #000; }
+    .paper { border: 0; box-shadow: none; padding: 0; }
+    .promises { display: none; }
+    section { break-inside: avoid; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="brand-dot" aria-hidden="true"></span>大肥鱼贪吃蛇 · 独立游戏</div>
+    <h1>大肥鱼贪吃蛇 隐私政策</h1>
+    <p>本政策说明“大肥鱼贪吃蛇”Android 应用如何处理信息。本游戏是一款离线单机游戏，不收集、不上传、不共享任何个人信息。</p>
+    <div class="meta">
+      <span>生效日期：2026 年 12 月 4 日</span>
+      <span>版本：1.0</span>
+      <span>适用平台：Android</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="paper">
+    <p class="lead">运营者：月贰斩（以下简称“我们”）。本政策适用于“大肥鱼贪吃蛇”Android 应用（包名：com.dafeiyu.snake）。请在使用前阅读并理解本政策。</p>
+
+    <div class="promises" aria-label="核心承诺">
+      <div class="promise"><b>不收集个人信息</b><span>无需注册账号，不采集身份、位置、通讯录等信息。</span></div>
+      <div class="promise"><b>无网络权限</b><span>应用不申请联网权限，游戏内容全部内嵌在安装包中。</span></div>
+      <div class="promise"><b>无第三方 SDK</b><span>不接入广告、统计、支付或社交登录 SDK。</span></div>
+    </div>
+
+    <section>
+      <div class="section-title"><span class="num">01</span><h2>政策适用范围</h2></div>
+      <p>本政策适用于由月贰斩开发并运营的“大肥鱼贪吃蛇”Android 应用及本政策页面。本政策不适用于第三方网站或第三方应用。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">02</span><h2>我们收集的信息</h2></div>
+      <p>本游戏为离线单机游戏。我们<strong>不收集、不上传、不共享</strong>任何个人信息，包括但不限于姓名、手机号、位置、设备标识、通讯录、照片、麦克风或相机数据。</p>
+      <p>为了保存游戏体验所需的少量设置，应用会在你的设备本地保存以下数据：</p>
+      <div class="table">
+        <div class="key">最高分</div><div>用于在游戏界面显示你的本地最佳成绩。</div>
+        <div class="key">声音开关</div><div>用于记住你是否开启游戏音效。</div>
+      </div>
+      <p>上述数据仅保存在设备本地的 WebView 本地存储中，不会上传到服务器，不用于广告、画像或统计分析。清除应用数据或卸载应用后，这些本地数据会被删除。</p>
+      <p>本游戏没有账号系统，无需注册、登录或绑定手机号。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">03</span><h2>设备权限</h2></div>
+      <p>本应用不申请网络、定位、相机、麦克风、通讯录、短信、通话记录、存储读写、电话状态等权限。游戏画面、音效和文字均包含在安装包内，离线即可运行。</p>
+      <p>应用使用 Android 系统提供的 WebView 组件渲染本地游戏页面。该组件由操作系统提供，我们不会通过它收集你的个人信息。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">04</span><h2>第三方服务与 SDK</h2></div>
+      <p>本游戏不接入广告、统计分析、推送、社交登录、支付、地图等第三方 SDK，也不包含任何第三方追踪代码。我们不会向任何第三方出售、出租或以其他方式提供你的个人信息。</p>
+      <p>本隐私政策页面本身不加载第三方统计脚本、广告或 Cookie。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">05</span><h2>信息安全与保存期限</h2></div>
+      <p>游戏为离线单机应用，不设服务器，不进行云端存储。本地最高分和声音开关仅保存在你的设备上，保存期限直至你清除应用数据或卸载应用。</p>
+      <p>我们建议你妥善保管设备并设置锁屏密码，以保护设备上的本地数据。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">06</span><h2>未成年人保护</h2></div>
+      <p>本游戏不收集未成年人的个人信息，也不包含社交、支付或广告功能。未成年人应在监护人指导下使用本游戏。若监护人发现相关情况，可通过本政策末尾的联系方式与我们联系。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">07</span><h2>你的权利</h2></div>
+      <p>由于本游戏不收集个人信息、没有账号系统，你无需申请查阅、更正或删除个人信息。你可以通过以下方式管理本地数据：</p>
+      <ul>
+        <li>在系统设置中清除“大肥鱼贪吃蛇”的应用数据；</li>
+        <li>卸载应用，删除本地保存的最高分和声音开关；</li>
+        <li>通过下方邮箱联系我们，咨询与本政策相关的问题。</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">08</span><h2>政策更新</h2></div>
+      <p>我们可能会因功能调整、法律法规或平台要求更新本政策。更新后的政策将在本页面发布，并标注新的生效日期。若更新涉及你的权利或个人信息处理方式的重大变化，我们会以显著方式提示。</p>
+      <p>建议你在使用应用前查看本政策的最新版本。</p>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="num">09</span><h2>联系我们</h2></div>
+      <p>如果你对本政策有任何疑问、意见或投诉，可以通过以下方式联系运营者：</p>
+      <div class="contact">
+        <p><strong>运营者：</strong>月贰斩</p>
+        <p><strong>联系邮箱：</strong><a href="mailto:lldend@qq.com">lldend@qq.com</a></p>
+        <p><strong>适用应用：</strong>大肥鱼贪吃蛇（com.dafeiyu.snake）</p>
+      </div>
+      <p class="note">我们会在收到你的问题后尽快处理，并在 15 个工作日内予以回复。本政策自 2026 年 12 月 4 日起生效。</p>
+    </section>
+  </article>
+</main>
+
+<footer>
+  <div class="line"></div>
+  <div>大肥鱼贪吃蛇 · 隐私政策 · 版本 1.0 · 生效日期 2026 年 12 月 4 日</div>
+  <div>运营者：月贰斩 · 联系邮箱：lldend@qq.com</div>
+</footer>
+
+</body>
+</html>
